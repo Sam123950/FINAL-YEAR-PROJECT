@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Leaf Scanning - Medicinal Plant Identification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .live-scanner-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .live-scanner-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        
+        .scanner-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 70%;
+            border: 3px solid rgba(76, 175, 80, 0.8);
+            border-radius: 20px;
+            background: radial-gradient(circle at center, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+            pointer-events: none;
+            animation: scanPulse 2s ease-in-out infinite;
+        }
+        
+        .scanner-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #4caf50;
+        }
+        
+        .scanner-corner.top-left {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 8px 0 0 0;
+        }
+        
+        .scanner-corner.top-right {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 8px 0 0;
+        }
+        
+        .scanner-corner.bottom-left {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 8px;
+        }
+        
+        .scanner-corner.bottom-right {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 8px 0;
+        }
+        
+        @keyframes scanPulse {
+            0%, 100% {
+                box-shadow: inset 0 0 0 0 rgba(76, 175, 80, 0.4), 0 0 10px rgba(76, 175, 80, 0.3);
+            }
+            50% {
+                box-shadow: inset 0 0 0 2px rgba(76, 175, 80, 0.2), 0 0 20px rgba(76, 175, 80, 0.5);
+            }
+        }
+        
+        .scanner-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .live-result-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(76, 175, 80, 0.95);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <i class="fas fa-leaf me-2 leaf-icon"></i>Medicinal Plant Identifier
+            </a>
+            <span class="navbar-text text-light ms-auto d-none d-lg-inline">
+                <small><i class="fas fa-camera"></i> Live Scanner</small>
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Hero Section -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-success mb-3">
+                        <i class="fas fa-camera-retro me-3"></i>Live Leaf Scanner
+                    </h1>
+                    <p class="lead text-muted">
+                        <i class="fas fa-crosshairs text-info"></i> Point camera at leaf to identify plants in real-time
+                    </p>
+                </div>
+
+                <!-- Main Scanner Card -->
+                <div class="card shadow-lg border-0 rounded-4 mb-5">
+                    <div class="card-body p-5">
+                        <div class="live-scanner-wrapper mb-4">
+                            <video id="cameraFeed" playsinline autoplay muted webkit-playsinline style="width: 100%; height: 100%; display: block;"></video>
+                            <canvas id="captureCanvas" style="display: none;"></canvas>
+                            
+                            <div class="scanner-overlay">
+                                <div class="scanner-corner top-left"></div>
+                                <div class="scanner-corner top-right"></div>
+                                <div class="scanner-corner bottom-left"></div>
+                                <div class="scanner-corner bottom-right"></div>
+                            </div>
+                            
+                            <div class="scanner-info">
+                                <i class="fas fa-info-circle me-2"></i>Position leaf within frame
+                            </div>
+                            
+                            <div id="liveResultBadge" class="live-result-badge d-none">
+                                <span id="liveResultText"></span>
+                            </div>
+                        </div>
+
+                        <!-- Control Buttons -->
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-success btn-lg w-100 fw-bold py-3 rounded-3 shadow-sm" id="captureBtn">
+                                    <i class="fas fa-camera me-2"></i>Capture
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-outline-danger btn-lg w-100 fw-bold py-3 rounded-3" id="stopCameraBtn">
+                                    <i class="fas fa-stop me-2"></i>Stop
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Camera Permission Error -->
+                        <div id="cameraPermissionError" class="alert alert-warning mt-4 d-none" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Camera Access Required!</strong> Please allow camera access in your browser settings.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="d-none">
+                    <div class="card shadow-lg border-0 rounded-4">
+                        <div class="card-header bg-gradient text-white py-4 rounded-top-4">
+                            <h4 class="mb-0">
+                                <i class="fas fa-check-circle me-2"></i>Identification Results
+                            </h4>
+                        </div>
+                        <div class="card-body p-5">
+                            <div class="row mb-4">
+                                <div class="col-md-5">
+                                    <canvas id="capturedImageDisplay" style="width: 100%; border-radius: 12px; background: #f0f0f0;"></canvas>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="bg-gradient-light p-4 rounded-4 h-100">
+                                        <h3 id="resultPlantName" class="text-success fw-bold mb-4"></h3>
+                                        
+                                        <div class="mb-4">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <small class="fw-bold text-muted">
+                                                    <i class="fas fa-crosshairs text-warning"></i> Confidence
+                                                </small>
+                                                <small class="fw-bold" id="resultConfidence"></small>
+                                            </div>
+                                            <div class="progress rounded-3" style="height: 12px;">
+                                                <div id="resultConfidenceBar" class="progress-bar bg-success rounded-3" role="progressbar"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="badge-group">
+                                            <span class="badge bg-success-light text-success me-2 mb-2">
+                                                <i class="fas fa-check-double"></i> Verified
+                                            </span>
+                                            <span class="badge bg-info-light text-info me-2 mb-2">
+                                                <i class="fas fa-camera"></i> Live Scan
+                                            </span>
+                                            <span class="badge bg-warning-light text-warning mb-2">
+                                                <i class="fas fa-bolt"></i> Real-time
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-4 mt-2">
+                                <div class="col-md-6">
+                                    <div class="info-box rounded-4 h-100">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <i class="fas fa-prescription-bottle text-danger" style="font-size: 1.5rem;"></i>
+                                            <h5 class="fw-bold text-danger mb-0 ms-3">Medicinal Uses</h5>
+                                        </div>
+                                        <p id="resultMedicinalUses" class="text-justify small"></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-box rounded-4 h-100">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <i class="fas fa-flask text-info" style="font-size: 1.5rem;"></i>
+                                            <h5 class="fw-bold text-info mb-0 ms-3">Properties</h5>
+                                        </div>
+                                        <p id="resultProperties" class="text-justify small"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="info-box rounded-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-heart text-success" style="font-size: 1.5rem;"></i>
+                                        <h5 class="fw-bold text-success mb-0 ms-3">Health Benefits</h5>
+                                    </div>
+                                    <p id="resultBenefits" class="text-justify small mb-0"></p>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <button type="button" class="btn btn-primary w-100 btn-lg rounded-3 shadow-sm" id="scanAgainBtn">
+                                    <i class="fas fa-camera me-2"></i> Scan Another Plant
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-5 mt-5 border-top border-success">
+        <div class="container">
+            <p class="mb-3 fw-bold">
+                <i class="fas fa-leaf text-success me-2"></i>Medicinal Plant Identification System
+            </p>
+            <p class="mb-2 small">
+                <i class="fas fa-camera"></i> Live Leaf Scanning Technology
+            </p>
+            <p class="mb-0 small text-muted">
+                © 2026 | <i class="fas fa-brain text-success"></i> Powered by AI Technology
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        let stream = null;
+        let capturedImageData = null;
+
+        // Initialize camera on page load
+        async function initCamera() {
+            try {
+                const video = document.getElementById('cameraFeed');
+                
+                // Request camera with multiple constraint options for better compatibility
+                const constraints = {
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
+                    },
+                    audio: false
+                };
+                
+                stream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                // Attach stream to video element
+                video.srcObject = stream;
+                
+                // Ensure video element plays
+                video.onloadedmetadata = function() {
+                    console.log('Video metadata loaded, attempting to play');
+                    const playPromise = video.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            console.log('Video playing successfully');
+                        }).catch(err => {
+                            console.error('Video play failed:', err);
+                        });
+                    }
+                };
+                
+                document.getElementById('cameraPermissionError').classList.add('d-none');
+                console.log('Camera initialized successfully');
+                
+            } catch (err) {
+                console.error('Camera access error:', err);
+                const errorDiv = document.getElementById('cameraPermissionError');
+                errorDiv.classList.remove('d-none');
+                
+                // Provide specific error messages
+                if (err.name === 'NotAllowedError') {
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><strong>Camera Access Denied!</strong> Please allow camera access in your browser settings and refresh the page.';
+                } else if (err.name === 'NotFoundError') {
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><strong>No Camera Found!</strong> Please ensure your device has a camera and try again.';
+                } else if (err.name === 'NotReadableError') {
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><strong>Camera Not Accessible!</strong> Another application may be using the camera. Close other apps and refresh the page.';
+                } else {
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><strong>Camera Error!</strong> ' + err.message;
+                }
+            }
+        }
+
+        // Capture image from video feed
+        function captureImage() {
+            const video = document.getElementById('cameraFeed');
+            const canvas = document.getElementById('captureCanvas');
+            
+            if (!video || !canvas) {
+                alert('Video element not found');
+                return null;
+            }
+            
+            if (!video.videoWidth || !video.videoHeight) {
+                alert('Camera feed not ready. Please wait a moment.');
+                return null;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            ctx.drawImage(video, 0, 0);
+            capturedImageData = canvas.toDataURL('image/jpeg');
+            
+            console.log('Image captured successfully');
+            return capturedImageData;
+        }
+
+        // Display captured image
+        function displayCapturedImage() {
+            const canvas = document.getElementById('capturedImageDisplay');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+            };
+            
+            img.src = capturedImageData;
+        }
+
+        // Send image to server for prediction
+        async function predictImage(imageData) {
+            try {
+                const captureBtn = document.getElementById('captureBtn');
+                const originalText = captureBtn.innerHTML;
+                captureBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+                captureBtn.disabled = true;
+                
+                const response = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+                
+                if (!response.ok) throw new Error('Prediction failed');
+                
+                const result = await response.json();
+                displayResults(result);
+                
+                captureBtn.innerHTML = originalText;
+                captureBtn.disabled = false;
+                
+            } catch (error) {
+                console.error('Prediction error:', error);
+                alert('Error identifying plant. Please try again.');
+                document.getElementById('captureBtn').disabled = false;
+            }
+        }
+
+        // Display prediction results
+        function displayResults(result) {
+            document.getElementById('resultPlantName').textContent = result.plant_name;
+            document.getElementById('resultConfidence').textContent = result.confidence;
+            document.getElementById('resultConfidenceBar').style.width = result.confidence_value + '%';
+            document.getElementById('resultMedicinalUses').textContent = result.medicinal_uses;
+            document.getElementById('resultProperties').textContent = result.properties;
+            document.getElementById('resultBenefits').textContent = result.benefits;
+            
+            displayCapturedImage();
+            document.getElementById('resultsSection').classList.remove('d-none');
+            
+            // Update live result badge
+            document.getElementById('liveResultText').textContent = `${result.plant_name} - ${result.confidence}`;
+            document.getElementById('liveResultBadge').classList.remove('d-none');
+            
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Event listeners
+        document.getElementById('captureBtn').addEventListener('click', () => {
+            const imageData = captureImage();
+            if (imageData) {
+                predictImage(imageData);
+            }
+        });
+
+        document.getElementById('stopCameraBtn').addEventListener('click', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            document.getElementById('cameraFeed').style.display = 'none';
+            document.getElementById('captureBtn').disabled = true;
+        });
+
+        document.getElementById('scanAgainBtn').addEventListener('click', () => {
+            document.getElementById('resultsSection').classList.add('d-none');
+            document.getElementById('liveResultBadge').classList.add('d-none');
+            document.getElementById('cameraFeed').style.display = 'block';
+            document.getElementById('captureBtn').disabled = false;
+        });
+
+        // Initialize camera when page loads
+        initCamera();
+    </script>
+</body>
+</html>

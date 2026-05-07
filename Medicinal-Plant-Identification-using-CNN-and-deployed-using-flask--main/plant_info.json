@@ -1,0 +1,152 @@
+{
+  "Rasna": {
+    "medicinal_uses": "Used in Ayurvedic medicine for treating arthritis, joint pain, and inflammation. It helps reduce swelling and improves mobility.",
+    "properties": "Anti-inflammatory, anti-arthritic, analgesic, and antispasmodic properties. Rich in bioactive compounds that help manage pain.",
+    "benefits": "Relieves joint pain and arthritis, improves joint flexibility, reduces inflammation, helps in muscle recovery, traditionally used for rheumatism."
+  },
+  "Arive-Dantu": {
+    "medicinal_uses": "Traditional remedy for digestive disorders, used to improve appetite and enhance digestion. Also used for treating intestinal parasites.",
+    "properties": "Carminative, digestive, anti-parasitic, and mild laxative properties. Helps stimulate digestive enzymes.",
+    "benefits": "Improves digestion, relieves gas and bloating, treats intestinal worms, enhances appetite, promotes healthy bowel movements."
+  },
+  "Jackfruit": {
+    "medicinal_uses": "Used for immune support and treating cough and asthma symptoms. Root and leaves are used in traditional medicine.",
+    "properties": "Rich in vitamins, minerals, and antioxidants. Contains anti-asthmatic and immune-boosting compounds.",
+    "benefits": "Boosts immune system, relieves respiratory issues, supports digestive health, rich in fiber and nutrients, antioxidant properties."
+  },
+  "Neem": {
+    "medicinal_uses": "One of the most important medicinal plants in Ayurveda. Used for skin disorders, fever, and blood purification.",
+    "properties": "Antimicrobial, anti-inflammatory, antioxidant, and anti-diabetic properties. Powerful immune booster.",
+    "benefits": "Purifies blood, treats skin diseases like acne and eczema, regulates blood sugar, boosts immunity, detoxifies the body, treats infections."
+  },
+  "Basale": {
+    "medicinal_uses": "Traditionally used for treating asthma, bronchitis, and respiratory disorders. Also used for liver health.",
+    "properties": "Expectorant, anti-inflammatory, and hepatoprotective properties. Rich in vitamins and minerals.",
+    "benefits": "Relieves respiratory congestion, treats asthma and cough, supports liver function, improves digestion, boosts nutrition."
+  },
+  "Indian Mustard": {
+    "medicinal_uses": "Used for treating arthritis, rheumatism, and muscular pain. Also known for digestive benefits.",
+    "properties": "Anti-inflammatory, stimulating, and warming properties. Contains glucosinolates and other bioactive compounds.",
+    "benefits": "Relieves muscle and joint pain, improves circulation, aids digestion, treats arthritis, warming properties beneficial in winter."
+  },
+  "Karanda": {
+    "medicinal_uses": "Used in Ayurvedic medicine for treating constipation and digestive issues. Also used for skin health.",
+    "properties": "Laxative, cooling, and digestive properties. Contains compounds beneficial for gastrointestinal health.",
+    "benefits": "Natural remedy for constipation, improves digestion, promotes healthy bowel movements, cooling effect on body."
+  },
+  "Lemon": {
+    "medicinal_uses": "Widely used for immune support, detoxification, and treating various infections. Supports respiratory health.",
+    "properties": "Rich in vitamin C, antimicrobial, antioxidant, and anti-inflammatory. Contains citric acid and flavonoids.",
+    "benefits": "Boosts immunity, aids detoxification, relieves respiratory issues, improves skin health, helps with weight management, antioxidant rich."
+  },
+  "Roxburgh fig": {
+    "medicinal_uses": "Used for treating digestive disorders, constipation, and promoting healthy digestion. Also used for skin health.",
+    "properties": "Laxative, digestive, and anti-inflammatory properties. Rich in fiber and beneficial compounds.",
+    "benefits": "Relieves constipation naturally, improves digestion, reduces inflammation, supports gut health, promotes regular bowel movements."
+  },
+  "Peepal Tree": {
+    "medicinal_uses": "Sacred tree in Ayurveda used for respiratory health, digestive issues, and skin treatment.",
+    "properties": "Anti-asthmatic, anti-inflammatory, digestive, and cooling properties. Contains flavonoids and phenolic compounds.",
+    "benefits": "Treats asthma and respiratory conditions, improves digestion, heals wounds and skin issues, reduces fever, antibacterial properties."
+  },
+  "Hibiscus": {
+    "medicinal_uses": "Used for managing blood pressure, supporting cardiovascular health, and treating menstrual disorders.",
+    "properties": "Rich in antioxidants, anthocyanins, and polyphenols. Has hypotensive and diuretic properties.",
+    "benefits": "Lowers blood pressure, supports heart health, improves blood circulation, reduces inflammation, aids weight management, cooling properties."
+  },
+  "Jasmine": {
+    "medicinal_uses": "Used for treating anxiety, stress, and insomnia. Also used for skin care and as a natural fragrance.",
+    "properties": "Calming, anti-inflammatory, antibacterial, and antioxidant properties. Promotes relaxation and mental clarity.",
+    "benefits": "Reduces anxiety and stress, improves sleep quality, supports skin health, has antiseptic properties, uplifts mood and emotions."
+  },
+  "Mango": {
+    "medicinal_uses": "Fruit and leaves used for digestive health, blood purification, and treating skin issues.",
+    "properties": "Rich in vitamins A, C, and fiber. Contains polyphenols with antioxidant and antimicrobial properties.",
+    "benefits": "Improves digestion, boosts immunity, supports eye health, aids weight loss, treats skin disorders, regulates blood sugar."
+  },
+  "Mint": {
+    "medicinal_uses": "Widely used for digestive health, treating IBS, headaches, and respiratory issues. Also used for oral health.",
+    "properties": "Carminative, antispasmodic, anti-inflammatory, and antimicrobial. Contains menthol and essential oils.",
+    "benefits": "Relieves digestive issues and gas, treats IBS symptoms, alleviates headaches, supports respiratory health, fresh breath and oral hygiene."
+  },
+  "Drumstick": {
+    "medicinal_uses": "Highly nutritious plant used for anemia, malnutrition, and general health enhancement.",
+    "properties": "Extremely nutrient-dense with proteins, vitamins, and minerals. Anti-inflammatory and antioxidant rich.",
+    "benefits": "Treats anemia and malnutrition, boosts energy and immunity, reduces inflammation, supports bone health, aids weight management, nutritious superfood."
+  },
+  "Jamaica Cherry-Gasagase": {
+    "medicinal_uses": "Used for treating fever, cough, and respiratory issues. Also used for digestive and liver health.",
+    "properties": "Cooling, anti-inflammatory, and antitussive properties. Contains beneficial phytochemicals.",
+    "benefits": "Reduces fever effectively, treats cough and respiratory infections, improves digestion, supports liver function, cooling effect on body."
+  },
+  "Curry": {
+    "medicinal_uses": "Aromatic leaves used for digestive support, treating infections, and promoting skin health.",
+    "properties": "Antibacterial, anti-inflammatory, antioxidant, and digestive properties. Rich in beneficial volatile compounds.",
+    "benefits": "Aids digestion, treats intestinal infections, reduces inflammation, supports skin health, improves hair quality, antioxidant rich."
+  },
+  "Oleander": {
+    "medicinal_uses": "Used in traditional medicine for heart health and treating infections (use with caution - contains toxins).",
+    "properties": "Contains cardiac glycosides and other compounds (note: potentially toxic, should be used under professional guidance).",
+    "benefits": "Traditionally used for cardiac conditions, has antimicrobial properties (requires expert supervision due to toxicity)."
+  },
+  "Parijata": {
+    "medicinal_uses": "Ayurvedic herb used for treating arthritis, fever, and reducing inflammation.",
+    "properties": "Anti-inflammatory, anti-arthritic, antipyretic, and analgesic properties. Contains beneficial alkaloids.",
+    "benefits": "Relieves joint pain and arthritis, reduces fever, treats inflammatory conditions, improves mobility, anti-pain properties."
+  },
+  "Tulsi": {
+    "medicinal_uses": "Sacred herb in Ayurveda used for immunity, respiratory health, stress relief, and overall wellness.",
+    "properties": "Adaptogenic, antimicrobial, anti-inflammatory, antioxidant, and immunomodulatory properties. Rich in essential oils.",
+    "benefits": "Boosts immunity, relieves stress and anxiety, treats cough and respiratory infections, improves digestion, detoxifies body, anti-aging properties."
+  },
+  "Betel": {
+    "medicinal_uses": "Used for oral health, digestive support, and treating infections. Traditionally chewed for various benefits.",
+    "properties": "Antimicrobial, anti-inflammatory, digestive, and stimulating properties. Contains eugenol and other beneficial compounds.",
+    "benefits": "Promotes oral health and hygiene, aids digestion, treats intestinal infections, antimicrobial properties, stimulates appetite."
+  },
+  "Mexican Mint": {
+    "medicinal_uses": "Used for digestive health, treating bloating, and supporting respiratory function.",
+    "properties": "Carminative, antispasmodic, digestive, and anti-inflammatory properties. Contains aromatic essential oils.",
+    "benefits": "Relieves bloating and gas, aids digestion, treats stomach cramps, supports respiratory health, refreshing and cooling."
+  },
+  "Indian Beech": {
+    "medicinal_uses": "Used for treating skin diseases, parasitic infections, and supporting digestive health.",
+    "properties": "Anti-parasitic, antimicrobial, anti-inflammatory, and digestive properties. Contains beneficial active compounds.",
+    "benefits": "Treats skin diseases and infections, eliminates parasites, aids digestion, anti-inflammatory, supports overall health."
+  },
+  "Guava": {
+    "medicinal_uses": "Fruit and leaves used for digestive health, respiratory support, and treating infections.",
+    "properties": "Rich in vitamin C, antioxidants, and tannins. Has antimicrobial and anti-inflammatory properties.",
+    "benefits": "Improves digestion, boosts immunity, treats diarrhea and dysentery, supports respiratory health, aids blood sugar control."
+  },
+  "Pomegranate": {
+    "medicinal_uses": "Ancient medicinal fruit used for heart health, blood purification, and supporting female health.",
+    "properties": "Rich in antioxidants, polyphenols, and punicalagins. Anti-inflammatory and cardiovascular protective properties.",
+    "benefits": "Supports heart health, purifies blood, improves circulation, reduces inflammation, supports hormonal balance, antioxidant powerhouse."
+  },
+  "Sandalwood": {
+    "medicinal_uses": "Precious wood used for skin health, spiritual practices, cooling properties, and treating infections.",
+    "properties": "Cooling, antimicrobial, anti-inflammatory, and astringent properties. Contains beneficial essential oils and compounds.",
+    "benefits": "Treats skin disorders and acne, cooling effect on body, promotes relaxation, antiseptic properties, used in skincare and meditation."
+  },
+  "Jamun": {
+    "medicinal_uses": "Fruit and seeds used for managing blood sugar, supporting digestive health, and blood purification.",
+    "properties": "Anti-diabetic, astringent, antimicrobial, and digestive properties. Rich in antioxidants and bioactive compounds.",
+    "benefits": "Regulates blood sugar levels, aids digestion, purifies blood, treats diarrhea, supports dental health, antidiabetic properties."
+  },
+  "Rose Apple": {
+    "medicinal_uses": "Used for treating fever, respiratory issues, and supporting overall health and hydration.",
+    "properties": "Cooling, hydrating, anti-inflammatory, and antioxidant properties. Rich in water and beneficial compounds.",
+    "benefits": "Reduces fever, hydrates body, treats respiratory issues, cooling effect, supports kidney health, aids digestion."
+  },
+  "Crape Jasmine": {
+    "medicinal_uses": "Used for treating skin infections, wounds, and supporting overall skin health.",
+    "properties": "Antimicrobial, anti-inflammatory, wound-healing, and skin-protective properties.",
+    "benefits": "Heals wounds and skin infections, treats skin disorders, promotes skin rejuvenation, antiseptic properties, supports skin health."
+  },
+  "Fenugreek": {
+    "medicinal_uses": "Used for managing blood sugar, supporting lactation, and treating inflammation. Popular spice with medicinal properties.",
+    "properties": "Anti-diabetic, galactogogue, anti-inflammatory, and nutritive properties. Rich in saponins and other bioactive compounds.",
+    "benefits": "Regulates blood sugar, supports milk production in nursing mothers, aids digestion, reduces inflammation, improves nutrient absorption."
+  }
+}
